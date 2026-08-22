@@ -1,0 +1,146 @@
+/* ========================================
+   MINI PROGRESS TRACKER
+   ======================================== */
+
+#mini-progress-container {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  background: var(--form-bg);
+  border: 1px solid var(--border-color);
+  margin: 15px 0 10px 0;
+  overflow: visible;
+}
+
+#mini-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+/* Individual section segments in the progress bar */
+.mini-section {
+  height: 100%;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  box-sizing: border-box;
+  transition: opacity 0.2s;
+}
+
+/* Section colors matching the main blocks */
+.mini-section.intro {
+  background: #5a7a5a;
+}
+
+.mini-section.verse {
+  background: #4a5f7f;
+}
+
+.mini-section.chorus {
+  background: #8a5a5a;
+}
+
+.mini-section.bridge {
+  background: #7a6a5a;
+}
+
+.mini-section.solo {
+  background: #6a5a7a;
+}
+
+.mini-section.interlude {
+  background: #5a7a7a;
+}
+
+.mini-section.outro {
+  background: #6a6a6a;
+}
+
+.mini-section.breakdown {
+  background: #7a5a6a;
+}
+
+.mini-section.prechorus {
+  background: #7a7a5a;
+}
+
+.mini-section.postchorus {
+  background: #5a6a7a;
+}
+
+/* Highlight the currently playing section */
+.mini-section.playing {
+  opacity: 1;
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.mini-section:not(.playing) {
+  opacity: 0.6;
+}
+
+/* Circular progress marker */
+#mini-progress-marker {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 16px;
+  height: 16px;
+  background: var(--highlight-green);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.8);
+  z-index: 10;
+  transition: left 0.1s linear;
+  display: none; /* Hidden until playback starts */
+}
+
+#mini-progress-marker.active {
+  display: block;
+}
+
+/* Pulse animation for the marker */
+@keyframes marker-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.8);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 0 12px rgba(0, 255, 0, 1);
+  }
+}
+
+#mini-progress-marker.pulse {
+  animation: marker-pulse 0.3s ease-in-out;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  #mini-progress-container {
+    height: 12px;
+    margin: 12px 10px 8px 10px;
+  }
+  
+  #mini-progress-marker {
+    width: 18px;
+    height: 18px;
+    border-width: 3px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  #mini-progress-container {
+    height: 14px;
+    margin: 10px 8px 6px 8px;
+  }
+  
+  #mini-progress-marker {
+    width: 20px;
+    height: 20px;
+  }
+}

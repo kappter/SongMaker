@@ -1,0 +1,210 @@
+/* ========================================
+   MOBILE METRONOME MODE OPTIMIZATIONS
+   ======================================== */
+
+/* Mobile metronome mode - hide unnecessary UI elements */
+@media (max-width: 768px) {
+  /* Add a mobile metronome mode toggle */
+  body.metronome-mode nav {
+    flex-wrap: wrap;
+  }
+  
+  /* Hide less critical buttons in metronome mode */
+  body.metronome-mode #copy-prompt-btn,
+  body.metronome-mode button:has-text("Randomize"),
+  body.metronome-mode button:has-text("Print"),
+  body.metronome-mode button:has-text("Export"),
+  body.metronome-mode button:has-text("Generate Reports") {
+    display: none;
+  }
+  
+  /* Make current block display more prominent */
+  body.metronome-mode #current-block {
+    font-size: 1.5em;
+    padding: 30px 20px;
+    min-height: 120px;
+  }
+  
+  /* Larger play/reset button for metronome mode */
+  body.metronome-mode #play-btn {
+    font-size: 1.5em;
+    padding: 20px 40px;
+    min-height: 60px;
+    font-weight: bold;
+  }
+  
+  /* Make sound toggle more prominent */
+  body.metronome-mode #sound-btn {
+    font-size: 1.2em;
+    padding: 15px 30px;
+  }
+  
+  /* Optimize timeline blocks for mobile viewing */
+  body.metronome-mode .song-block {
+    min-height: 100px;
+    font-size: 1.1em;
+  }
+  
+  /* Hide form when not needed */
+  body.metronome-mode #block-form {
+    display: none;
+  }
+  
+  /* Make footer more compact */
+  body.metronome-mode footer {
+    font-size: 0.9em;
+    padding: 10px;
+  }
+}
+
+/* Enhanced current block display for all mobile */
+@media (max-width: 768px) {
+  #current-block {
+    font-size: 1.2em;
+    padding: 25px 15px;
+    margin: 15px auto;
+  }
+  
+  #current-block.pulse {
+    animation: pulse 0.3s ease-in-out;
+  }
+  
+  /* Larger, more visible beat counter */
+  #current-block .label {
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  
+  /* Make playing block more visible */
+  .song-block.playing {
+    border: 4px solid var(--highlight-green);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    transform: scale(1.05);
+  }
+}
+
+/* Portrait mode - stack everything vertically */
+@media (max-width: 768px) and (orientation: portrait) {
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  nav button,
+  nav select {
+    width: 100%;
+    max-width: none;
+  }
+  
+  /* Full width play button */
+  #play-btn {
+    width: 100%;
+    font-size: 1.3em;
+    padding: 18px;
+  }
+  
+  /* Stack sound and theme buttons */
+  #sound-btn,
+  #theme-btn {
+    width: 48%;
+    display: inline-block;
+  }
+}
+
+/* Landscape mode - optimize horizontal space */
+@media (max-width: 768px) and (orientation: landscape) {
+  header {
+    padding: 8px 15px;
+  }
+  
+  h1 {
+    font-size: 1.1em;
+    margin: 5px 0;
+  }
+  
+  h2 {
+    font-size: 0.8em;
+    margin: 3px 0;
+  }
+  
+  nav {
+    padding: 8px;
+    gap: 8px;
+  }
+  
+  #current-block {
+    padding: 15px;
+    margin: 10px auto;
+    font-size: 1em;
+  }
+  
+  .song-block {
+    min-height: 70px;
+  }
+  
+  footer {
+    padding: 8px;
+    font-size: 0.85em;
+  }
+}
+
+/* Very small screens - minimal UI */
+@media (max-width: 380px) {
+  h1 {
+    font-size: 1.1em;
+  }
+  
+  h2 {
+    font-size: 0.75em;
+  }
+  
+  nav button,
+  nav select {
+    font-size: 0.85em;
+    padding: 8px 12px;
+  }
+  
+  #play-btn {
+    font-size: 1.1em;
+    padding: 15px;
+  }
+  
+  .song-block {
+    font-size: 0.85em;
+    min-height: 70px;
+    padding: 8px;
+  }
+  
+  footer {
+    font-size: 0.75em;
+  }
+}
+
+/* Add metronome mode toggle button */
+.metronome-toggle {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: var(--form-bg);
+  border: 2px solid var(--border-color);
+  color: var(--text-color);
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 0.9em;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .metronome-toggle {
+    display: block;
+  }
+  
+  body.metronome-mode .metronome-toggle {
+    background: var(--highlight-green);
+    color: #000;
+    font-weight: bold;
+  }
+}
