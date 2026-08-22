@@ -1,0 +1,1500 @@
+:root {
+  --background: #1e2525;
+  --text-color: #e0e0e0;
+  --form-bg: #2c3434;
+  --border-color: #4a5555;
+  --block-bg: #3b4048;
+  --delete-btn-bg: #ff5555;
+  --delete-btn-text: #ffffff;
+  --tooltip-bg: #555;
+  --tooltip-text: #fff;
+  --footer-bg: #2c3434;
+  --highlight-green: #00ff00;
+  --primary: #2a7a5a;
+}
+
+[data-theme="light"] {
+  --background: #f0f0f0;
+  --text-color: #333;
+  --form-bg: #d0d0d0;
+  --border-color: #888;
+  --block-bg: #e0e0e0;
+  --delete-btn-bg: #ff3333;
+  --delete-btn-text: #ffffff;
+  --tooltip-bg: #333;
+  --tooltip-text: #fff;
+  --footer-bg: #d0d0d0;
+  --highlight-green: #00cc00;
+  --primary: #1e6b4a;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: var(--background);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 20px;
+  background: var(--form-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2em;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 5px 0 0;
+  font-size: 1.1em;
+  font-weight: 400;
+  color: #bbb;
+}
+
+/* ── Navigation ───────────────────────────────────────────────────────────── */
+nav {
+  background: var(--form-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 16px;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+/* Separator between groups */
+.nav-group + .nav-group {
+  padding-left: 6px;
+  border-left: 1px solid var(--border-color);
+}
+
+/* Base nav button */
+.nav-btn {
+  padding: 6px 12px;
+  font-size: 0.85em;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--form-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  line-height: 1.4;
+}
+.nav-btn:hover {
+  background: var(--block-bg);
+  border-color: var(--text-color);
+}
+.nav-btn:active { transform: scale(0.97); }
+
+/* Icon-only buttons — square */
+.nav-btn-icon {
+  padding: 6px 9px;
+  font-size: 1em;
+}
+
+/* Primary (Play) */
+.nav-btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  font-weight: 600;
+}
+.nav-btn-primary:hover { filter: brightness(1.15); }
+
+/* Analyze — always bright green */
+.nav-btn-analyze, #analyze-track-btn {
+  background: #22c55e !important;
+  color: #fff !important;
+  border-color: #16a34a !important;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(34,197,94,0.35);
+}
+.nav-btn-analyze:hover { filter: brightness(1.12); }
+
+/* Select elements in nav */
+.nav-select {
+  padding: 6px 8px;
+  font-size: 0.85em;
+  background: var(--form-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  max-width: 160px;
+}
+
+/* ── Dropdown menus ────────────────────────────────────────────────────────── */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 180px;
+  background: var(--form-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  z-index: 1000;
+  overflow: hidden;
+  animation: dropdownIn 0.15s ease;
+}
+
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.nav-dropdown.open .nav-dropdown-menu { display: block; }
+
+.nav-dropdown-menu button,
+.nav-dropdown-item-label {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  text-align: left;
+  background: transparent;
+  color: var(--text-color);
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  font-size: 0.88em;
+  font-weight: 500;
+  transition: background 0.12s;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+.nav-dropdown-menu button:last-child,
+.nav-dropdown-item-label:last-child {
+  border-bottom: none;
+}
+.nav-dropdown-menu button:hover,
+.nav-dropdown-item-label:hover {
+  background: var(--block-bg);
+}
+.nav-dropdown-item-label input[type="file"] {
+  display: none;
+}
+
+button, select, .file-input-label {
+  padding: 8px 16px;
+  background: var(--form-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95em;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+body.light-mode {
+  background: #f0f0f0;
+  color: #1a1a1a;
+}
+
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode .form-content label,
+body.light-mode .info-box,
+body.light-mode .song-block,
+body.light-mode .controls #current-block-display {
+  color: #1a1a1a;
+}
+
+body.light-mode button,
+body.light-mode select,
+body.light-mode .form-content,
+body.light-mode .info-box,
+body.light-mode .controls #current-block-display {
+  background: #ddd;
+  border-color: #aaa;
+}
+
+body.light-mode .form-content input,
+body.light-mode .form-content textarea,
+body.light-mode select {
+  background: #fff;
+  color: #1a1a1a;
+  border-color: #aaa;
+}
+
+body.light-mode .song-block {
+  border-color: #aaa;
+}
+
+body.light-mode .song-block.intro { background: #4e6d6d; }
+body.light-mode .song-block.verse { background: #4e5e6d; }
+body.light-mode .song-block.chorus { background: #6d5e4e; }
+body.light-mode .song-block.interlude { background: #4e6d5e; }
+body.light-mode .song-block.outro { background: #5e6d4e; }
+
+button:hover, select:hover, .file-input-label:hover {
+  background: #4a5555;
+  border-color: #5a6565;
+}
+
+.file-input-label {
+  display: inline-block;
+  position: relative;
+}
+
+.file-input-label input[type="file"] {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+/* Main */
+main {
+  flex: 1;
+  padding: 20px;
+  padding-bottom: 60px;
+}
+
+/* Form Container */
+.form-container {
+  max-width: 800px;
+  margin: 0 auto 20px;
+  padding: 15px;
+  background: var(--form-bg);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#toggle-form-btn {
+  display: block;
+  margin: 0 auto 10px;
+}
+
+#form-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px;
+}
+
+#form-content.collapsed {
+  display: none;
+}
+
+#form-content label {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#form-content input,
+#form-content select,
+#form-content textarea {
+  padding: 6px;
+  background: var(--background);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+#form-content textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+#form-content button {
+  flex: 0 0 auto;
+}
+
+/* Energy Grid */
+.energy-grid-label {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.energy-grid-title {
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+.energy-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.energy-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.energy-role {
+  font-size: 0.8em;
+  font-weight: 500;
+  width: 64px;
+  flex-shrink: 0;
+}
+
+.energy-role.drums  { color: #ef4444; }
+.energy-role.bass   { color: #3b82f6; }
+.energy-role.guitar { color: #f97316; }
+.energy-role.keys   { color: #a855f7; }
+.energy-role.vocals { color: #22c55e; }
+
+.energy-input {
+  width: 52px;
+  padding: 3px 5px;
+  background: var(--background);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* Per-instrument time signature select in energy grid */
+.energy-grid-ts .energy-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 80px;
+  align-items: center;
+  gap: 6px;
+}
+
+.energy-row-header {
+  font-size: 0.7em;
+  opacity: 0.55;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.energy-role-hdr {
+  font-size: 0.7em;
+  opacity: 0.55;
+}
+
+.energy-col-hdr {
+  font-size: 0.7em;
+  opacity: 0.55;
+  text-align: center;
+}
+
+.ts-input {
+  width: 100%;
+  padding: 2px 4px;
+  background: var(--background);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.78em;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  outline: none;
+}
+
+.ts-input:hover {
+  border-color: var(--primary);
+}
+
+/* Current Block Display (Reference Clock) */
+#current-block-display {
+  text-align: center;
+  padding: 12px;
+  background: var(--form-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  margin: 0 auto 20px;
+  max-width: 600px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.1s ease-in-out;
+}
+
+#current-block-display.one-count {
+  border-color: var(--highlight-green);
+}
+
+#current-block-display.pulse {
+  animation: pulse 1s infinite;
+}
+
+#current-block-display .label {
+  display: block;
+  font-weight: 500;
+  font-size: 1em;
+}
+
+#current-block-display .info {
+  display: block; /* Fixed typo from display|"block */
+  font-size: 0.85em;
+  color: #bbb;
+}
+
+/* Timeline */
+#timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+/* Song Block */
+.song-block {
+  position: relative;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--block-bg);
+  color: var(--text-color);
+  cursor: move;
+  height: 100px;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.song-block:hover {
+  transform: scale(1.02);
+}
+
+.song-block.playing {
+  border-color: var(--highlight-green);
+}
+
+.song-block .label {
+  font-size: 0.85em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.song-block .tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.8em;
+  white-space: nowrap;
+  display: none;
+  z-index: 10;
+}
+
+.song-block:hover .tooltip {
+  display: block;
+}
+
+.song-block .delete-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: var(--delete-btn-bg);
+  color: var(--delete-btn-text);
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.8em;
+  z-index: 5;
+  transition: background 0.2s;
+}
+
+.song-block .delete-btn:hover {
+  background: #ff7777;
+}
+
+/* Measure override button */
+.song-block .override-btn {
+  position: absolute;
+  top: 5px;
+  right: 28px;
+  background: #ff6b35;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  z-index: 5;
+  transition: background 0.2s, transform 0.15s;
+  opacity: 0;
+  padding: 0;
+}
+.song-block:hover .override-btn {
+  opacity: 1;
+}
+.song-block .override-btn:hover {
+  background: #ff8c5a;
+  transform: scale(1.15);
+}
+/* Show override btn always if block has overrides */
+.song-block[data-measure-overrides]:not([data-measure-overrides="[]"]) .override-btn {
+  opacity: 0.7;
+}
+
+.song-block .resize-handle {
+  position: absolute;
+  right: -5px;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  background: #888;
+  cursor: ew-resize;
+  z-index: 5;
+}
+
+.song-block .resize-handle:hover {
+  background: #aaa;
+}
+
+[data-theme="light"] .song-block .resize-handle {
+  background: #666;
+}
+
+[data-theme="light"] .song-block .resize-handle:hover {
+  background: #444;
+}
+
+/* Part-Type Colors (Dark Theme) */
+.song-block.intro { background: #4a5e4a; }
+.song-block.verse { background: #3b4a5e; }
+.song-block.refrain { background: #5e3b4a; }
+.song-block.pre-chorus { background: #4a5e3b; }
+.song-block.chorus { background: #5e4a3b; }
+.song-block.post-chorus { background: #3b5e4a; }
+.song-block.bridge { background: #4a3b5e; }
+.song-block.outro { background: #5e5e3b; }
+.song-block.elision { background: #3b4a4a; }
+.song-block.solo { background: #5e3b5e; }
+.song-block.ad-lib { background: #4a5e5e; }
+.song-block.hook { background: #5e4a4a; }
+.song-block.interlude { background: #3b5e3b; }
+.song-block.breakdown { background: #4a4a5e; }
+.song-block.drop { background: #5e3b3b; }
+.song-block.coda { background: #3b4a3b; }
+.song-block.modulation { background: #5e5e4a; }
+.song-block.tag { background: #4a3b4a; }
+.song-block.chorus-reprise { background: #3b5e5e; }
+.song-block.countermelody { background: #5e4a5e; }
+.song-block.instrumental-verse-chorus { background: #4a5e4a; }
+.song-block.false-ending { background: #5e3b4a; }
+
+/* Light Theme Colors */
+[data-theme="light"] .song-block.intro { background: #a0c4a0; color: #333; }
+[data-theme="light"] .song-block.verse { background: #90a0c4; color: #333; }
+[data-theme="light"] .song-block.refrain { background: #c490a0; color: #333; }
+[data-theme="light"] .song-block.pre-chorus { background: #a0c490; color: #333; }
+[data-theme="light"] .song-block.chorus { background: #c4a090; color: #333; }
+[data-theme="light"] .song-block.post-chorus { background: #90c4a0; color: #333; }
+[data-theme="light"] .song-block.bridge { background: #a090c4; color: #333; }
+[data-theme="light"] .song-block.outro { background: #c4c490; color: #333; }
+[data-theme="light"] .song-block.elision { background: #90a0a0; color: #333; }
+[data-theme="light"] .song-block.solo { background: #c490c4; color: #333; }
+[data-theme="light"] .song-block.ad-lib { background: #a0c4c4; color: #333; }
+[data-theme="light"] .song-block.hook { background: #c4a0a0; color: #333; }
+[data-theme="light"] .song-block.interlude { background: #90c490; color: #333; }
+[data-theme="light"] .song-block.breakdown { background: #a0a0c4; color: #333; }
+[data-theme="light"] .song-block.drop { background: #c49090; color: #333; }
+[data-theme="light"] .song-block.coda { background: #90a090; color: #333; }
+[data-theme="light"] .song-block.modulation { background: #c4c4a0; color: #333; }
+[data-theme="light"] .song-block.tag { background: #a090a0; color: #333; }
+[data-theme="light"] .song-block.chorus-reprise { background: #90c4c4; color: #333; }
+[data-theme="light"] .song-block.countermelody { background: #c4a0c4; color: #333; }
+[data-theme="light"] .song-block.instrumental-verse-chorus { background: #a0c4a0; color: #333; }
+[data-theme="light"] .song-block.false-ending { background: #c490a0; color: #333; }
+
+/* Block Style Variations */
+.song-block.default { background: var(--block-bg); color: var(--text-color); }
+.song-block.vibrant { background: linear-gradient(45deg, #ff6b6b, #feca57); color: #000; }
+.song-block.pastel { background: linear-gradient(45deg, #a0c4ff, #c4f5c7); color: #000; }
+.song-block.monochrome { background: linear-gradient(45deg, #666, #999); color: #fff; }
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Footer */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  background: var(--footer-bg);
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  z-index: 1000;
+  font-size: 0.9em;
+  color: #bbb;
+}
+
+@media print {
+  body {
+    margin: 0;
+    padding: 0.05in;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    color: #000;
+    background: #fff;
+    font-size: 8pt;
+    max-height: 10.5in;
+    overflow: hidden;
+  }
+
+  header {
+    margin-bottom: 1px;
+    padding: 0;
+  }
+
+  h1, #song-title-input {
+    display: none;
+  }
+
+  #print-song-name {
+    font-size: 14pt;
+    font-weight: bold;
+    text-align: center;
+    margin: 1px 0;
+    padding-bottom: 1px;
+    color: #000 !important;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    border-bottom: 1px solid #333;
+    letter-spacing: 0.5px;
+  }
+
+  .form-container, nav, .controls, .form-content, footer {
+    display: none;
+  }
+
+  #current-block-display {
+    display: block;
+    text-align: center;
+    padding: 2px;
+    background: #fff;
+    border: 1px solid #999;
+    border-radius: 0;
+    margin: 0 auto 1px;
+    max-width: 100%;
+    box-shadow: none;
+    font-size: 7pt;
+  }
+
+  #current-block-display .label {
+    font-weight: normal;
+    font-size: 7pt;
+    line-height: 1;
+    margin: 0;
+  }
+
+  #timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    page-break-before: auto;
+  }
+
+  .song-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    min-width: 100px;
+    max-width: 140px;
+    margin: 0;
+    padding: 3px;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    color: #000;
+    box-shadow: none;
+    position: relative;
+    overflow: hidden;
+    height: auto;
+    flex: 0 0 auto;
+  }
+
+  .song-block .label {
+    font-size: 7pt;
+    line-height: 0.9;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    box-sizing: border-box;
+    color: #000;
+  }
+
+  .song-block .label br {
+    display: none;
+  }
+
+  /* Lightened fill colors */
+  .song-block.intro { background: #e6f0e6; }
+  .song-block.verse { background: #e6ebf0; }
+  .song-block.refrain { background: #f0e6eb; }
+  .song-block.pre-chorus { background: #e6f0e0; }
+  .song-block.chorus { background: #f0ebe6; }
+  .song-block.post-chorus { background: #e6f0ea; }
+  .song-block.bridge { background: #ebe6f0; }
+  .song-block.outro { background: #f0f0e6; }
+  .song-block.elision { background: #e6e6e6; }
+  .song-block.solo { background: #f0e6f0; }
+  .song-block.ad-lib { background: #e6f0f0; }
+  .song-block.hook { background: #f0e6e6; }
+  .song-block.interlude { background: #e6f0e2; }
+  .song-block.breakdown { background: #e6e6f0; }
+  .song-block.drop { background: #f0e6e4; }
+  .song-block.coda { background: #e6f0e8; }
+  .song-block.modulation { background: #f0f0e8; }
+  .song-block.tag { background: #e6e6ea; }
+  .song-block.chorus-reprise { background: #e6f0ee; }
+  .song-block.countermelody { background: #f0e6ee; }
+  .song-block.instrumental-verse-chorus { background: #e6f0e6; }
+  .song-block.false-ending { background: #f0e6ea; }
+  .song-block.default { background: #f0f0f0; }
+  .song-block.vibrant { background: #fff0f0; }
+  .song-block.pastel { background: #f0f5f0; }
+  .song-block.monochrome { background: #f5f5f5; }
+
+  .song-block .resize-handle,
+  .song-block .delete-btn,
+  .song-block .tooltip {
+    display: none;
+  }
+
+  @page {
+    margin: 0.05in;
+    @top-center {
+      content: none;
+    }
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN IMPROVEMENTS
+   ======================================== */
+
+/* Tablet and below (768px) */
+@media (max-width: 768px) {
+  /* Header adjustments */
+  header {
+    padding: 15px;
+  }
+  
+  h1 {
+    font-size: 1.5em;
+  }
+  
+  h2 {
+    font-size: 0.95em;
+  }
+  
+  /* Navigation controls */
+  .controls {
+    gap: 8px;
+    padding: 0 10px;
+  }
+  
+  button, select, .file-input-label {
+    padding: 6px 12px;
+    font-size: 0.85em;
+  }
+  
+  /* Timeline adjustments */
+  #timeline {
+    gap: 15px;
+    padding: 15px;
+  }
+  
+  /* Form container */
+  .form-container {
+    padding: 12px;
+    margin: 0 10px 15px;
+  }
+  
+  #form-content label {
+    flex: 1 1 100%;
+  }
+  
+  /* Footer */
+  footer {
+    font-size: 0.75em;
+    padding: 8px 5px;
+  }
+  
+  #time-calculator {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  /* Header */
+  header {
+    padding: 15px 10px;
+  }
+  
+  h1 {
+    font-size: 1.3em;
+  }
+  
+  h2 {
+    font-size: 0.85em;
+  }
+  
+  /* Navigation - stack vertically */
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 0 5px;
+  }
+  
+  button, select, .file-input-label {
+    width: 100%;
+    text-align: center;
+    padding: 10px 16px;
+  }
+  
+  /* Timeline - better spacing */
+  #timeline {
+    gap: 10px;
+    padding: 10px;
+  }
+  
+  /* Song blocks */
+  .song-block {
+    min-height: 100px;
+    padding: 10px;
+  }
+  
+  /* Current block display */
+  #current-block-display {
+    max-width: 95%;
+    padding: 10px;
+    margin: 0 auto 15px;
+  }
+  
+  #current-block-display .label {
+    font-size: 0.9em;
+  }
+  
+  #current-block-display .info {
+    font-size: 0.75em;
+  }
+  
+  /* Form container */
+  .form-container {
+    padding: 10px;
+    margin: 0 5px 10px;
+  }
+  
+  #form-content {
+    gap: 10px;
+    padding: 8px;
+  }
+  
+  /* Footer */
+  footer {
+    font-size: 0.65em;
+    padding: 6px 3px;
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+/* Touch-friendly targets for mobile devices */
+@media (max-width: 768px) and (hover: none) {
+  button, select, .file-input-label {
+    min-height: 44px; /* iOS recommended touch target */
+    padding: 10px 16px;
+  }
+  
+  .song-block .delete-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1em;
+    top: 8px;
+    right: 8px;
+  }
+  
+  .song-block .resize-handle {
+    width: 15px;
+  }
+}
+
+/* Landscape mobile optimization */
+@media (max-width: 768px) and (orientation: landscape) {
+  header {
+    padding: 10px;
+  }
+  
+  h1 {
+    font-size: 1.2em;
+  }
+  
+  h2 {
+    font-size: 0.85em;
+    margin: 2px 0 0;
+  }
+}
+
+/* ========== REPORT DIALOG STYLES ========== */
+
+.report-dialog {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.report-dialog-content {
+  background-color: var(--form-bg);
+  color: var(--text-color);
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.report-dialog-content h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: var(--text-color);
+  font-size: 24px;
+}
+
+.report-dialog-content p {
+  margin-bottom: 20px;
+  color: var(--text-color);
+  opacity: 0.9;
+}
+
+.role-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.role-checkboxes label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.role-checkboxes label:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.role-checkboxes input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.report-dialog-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.report-dialog-buttons button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.report-dialog-buttons .primary-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.report-dialog-buttons .primary-btn:hover {
+  background-color: #45a049;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.report-dialog-buttons button:not(.primary-btn) {
+  background-color: #555;
+  color: white;
+}
+
+.report-dialog-buttons button:not(.primary-btn):hover {
+  background-color: #666;
+}
+/* ========================================
+   MOBILE METRONOME MODE OPTIMIZATIONS
+   ======================================== */
+
+/* Mobile metronome mode - hide unnecessary UI elements */
+@media (max-width: 768px) {
+  /* Add a mobile metronome mode toggle */
+  body.metronome-mode nav {
+    flex-wrap: wrap;
+  }
+  
+  /* Hide less critical buttons in metronome mode */
+  body.metronome-mode #copy-prompt-btn,
+  body.metronome-mode button:has-text("Randomize"),
+  body.metronome-mode button:has-text("Print"),
+  body.metronome-mode button:has-text("Export"),
+  body.metronome-mode button:has-text("Generate Reports") {
+    display: none;
+  }
+  
+  /* Make current block display more prominent */
+  body.metronome-mode #current-block {
+    font-size: 1.5em;
+    padding: 30px 20px;
+    min-height: 120px;
+  }
+  
+  /* Larger play/reset button for metronome mode */
+  body.metronome-mode #play-btn {
+    font-size: 1.5em;
+    padding: 20px 40px;
+    min-height: 60px;
+    font-weight: bold;
+  }
+  
+  /* Make sound toggle more prominent */
+  body.metronome-mode #sound-btn {
+    font-size: 1.2em;
+    padding: 15px 30px;
+  }
+  
+  /* Optimize timeline blocks for mobile viewing */
+  body.metronome-mode .song-block {
+    min-height: 100px;
+    font-size: 1.1em;
+  }
+  
+  /* Hide form when not needed */
+  body.metronome-mode #block-form {
+    display: none;
+  }
+  
+  /* Make footer more compact */
+  body.metronome-mode footer {
+    font-size: 0.9em;
+    padding: 10px;
+  }
+}
+
+/* Enhanced current block display for all mobile */
+@media (max-width: 768px) {
+  #current-block {
+    font-size: 1.2em;
+    padding: 25px 15px;
+    margin: 15px auto;
+  }
+  
+  #current-block.pulse {
+    animation: pulse 0.3s ease-in-out;
+  }
+  
+  /* Larger, more visible beat counter */
+  #current-block .label {
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  
+  /* Make playing block more visible */
+  .song-block.playing {
+    border: 4px solid var(--highlight-green);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    transform: scale(1.05);
+  }
+}
+
+/* Portrait mode - stack everything vertically */
+@media (max-width: 768px) and (orientation: portrait) {
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  nav button,
+  nav select {
+    width: 100%;
+    max-width: none;
+  }
+  
+  /* Full width play button */
+  #play-btn {
+    width: 100%;
+    font-size: 1.3em;
+    padding: 18px;
+  }
+  
+  /* Stack sound and theme buttons */
+  #sound-btn,
+  #theme-btn {
+    width: 48%;
+    display: inline-block;
+  }
+}
+
+/* Landscape mode - optimize horizontal space */
+@media (max-width: 768px) and (orientation: landscape) {
+  header {
+    padding: 8px 15px;
+  }
+  
+  h1 {
+    font-size: 1.1em;
+    margin: 5px 0;
+  }
+  
+  h2 {
+    font-size: 0.8em;
+    margin: 3px 0;
+  }
+  
+  nav {
+    padding: 8px;
+    gap: 8px;
+  }
+  
+  #current-block {
+    padding: 15px;
+    margin: 10px auto;
+    font-size: 1em;
+  }
+  
+  .song-block {
+    min-height: 70px;
+  }
+  
+  footer {
+    padding: 8px;
+    font-size: 0.85em;
+  }
+}
+
+/* Very small screens - minimal UI */
+@media (max-width: 380px) {
+  h1 {
+    font-size: 1.1em;
+  }
+  
+  h2 {
+    font-size: 0.75em;
+  }
+  
+  nav button,
+  nav select {
+    font-size: 0.85em;
+    padding: 8px 12px;
+  }
+  
+  #play-btn {
+    font-size: 1.1em;
+    padding: 15px;
+  }
+  
+  .song-block {
+    font-size: 0.85em;
+    min-height: 70px;
+    padding: 8px;
+  }
+  
+  footer {
+    font-size: 0.75em;
+  }
+}
+
+/* Add metronome mode toggle button */
+.metronome-toggle {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: var(--form-bg);
+  border: 2px solid var(--border-color);
+  color: var(--text-color);
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 0.9em;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .metronome-toggle {
+    display: block;
+  }
+  
+  body.metronome-mode .metronome-toggle {
+    background: var(--highlight-green);
+    color: #000;
+    font-weight: bold;
+  }
+}
+/* ========================================
+   MINI PROGRESS TRACKER
+   ======================================== */
+
+#mini-progress-container {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  background: var(--form-bg);
+  border: 1px solid var(--border-color);
+  margin: 15px 0 10px 0;
+  overflow: visible;
+}
+
+#mini-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+/* Individual section segments in the progress bar */
+.mini-section {
+  height: 100%;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  box-sizing: border-box;
+  transition: opacity 0.2s;
+}
+
+/* Section colors matching the main blocks */
+.mini-section.intro {
+  background: #5a7a5a;
+}
+
+.mini-section.verse {
+  background: #4a5f7f;
+}
+
+.mini-section.chorus {
+  background: #8a5a5a;
+}
+
+.mini-section.bridge {
+  background: #7a6a5a;
+}
+
+.mini-section.solo {
+  background: #6a5a7a;
+}
+
+.mini-section.interlude {
+  background: #5a7a7a;
+}
+
+.mini-section.outro {
+  background: #6a6a6a;
+}
+
+.mini-section.breakdown {
+  background: #7a5a6a;
+}
+
+.mini-section.prechorus {
+  background: #7a7a5a;
+}
+
+.mini-section.postchorus {
+  background: #5a6a7a;
+}
+
+/* Highlight the currently playing section */
+.mini-section.playing {
+  opacity: 1;
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.mini-section:not(.playing) {
+  opacity: 0.6;
+}
+
+/* Circular progress marker */
+#mini-progress-marker {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 16px;
+  height: 16px;
+  background: var(--highlight-green);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.8);
+  z-index: 10;
+  transition: left 0.1s linear;
+  display: none; /* Hidden until playback starts */
+}
+
+#mini-progress-marker.active {
+  display: block;
+}
+
+/* Pulse animation for the marker */
+@keyframes marker-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.8);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 0 12px rgba(0, 255, 0, 1);
+  }
+}
+
+#mini-progress-marker.pulse {
+  animation: marker-pulse 0.3s ease-in-out;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  #mini-progress-container {
+    height: 12px;
+    margin: 12px 10px 8px 10px;
+  }
+  
+  #mini-progress-marker {
+    width: 18px;
+    height: 18px;
+    border-width: 3px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  #mini-progress-container {
+    height: 14px;
+    margin: 10px 8px 6px 8px;
+  }
+  
+  #mini-progress-marker {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Duration Markers for Mini Progress Bar */
+#mini-progress-markers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.time-marker {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
+.marker-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.marker-label {
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  font-family: monospace;
+}
+
+.time-marker.end-marker .marker-label {
+  left: auto;
+  right: 2px;
+}
+
+@media (max-width: 768px) {
+  .marker-label {
+    font-size: 7px;
+  }
+}
